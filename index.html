@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAN THE SYSTEM — CBA Schemes of Work (Grades 1–9)</title>
+  <!-- Load Tailwind CSS via CDN for responsive, clean styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter font for high legibility across screens -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+            },
+            emerald: {
+              600: '#059669',
+              700: '#047857',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900">
+  <!-- Main Application Container -->
+  <div id="app" class="min-h-screen flex flex-col">
+
+    <!-- Top Brand Header for DAN THE SYSTEM -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <!-- Brand Identity & CBA Grade 1–9 Anchor -->
+          <div class="flex items-center gap-3">
+            <div class="h-11 w-11 rounded-xl bg-gradient-to-br from-indigo-700 via-indigo-600 to-emerald-600 flex items-center justify-center text-white shadow-sm shrink-0" aria-hidden="true">
+              <!-- Inline SVG Brand Emblem -->
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900">
+                  DAN THE SYSTEM
+                </h1>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  CBA Curriculum • Grades 1–9
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-500">
+                Competency-Based Assessment Schemes of Work Portal • Fast Client Downloads
+              </p>
+            </div>
+          </div>
+
+          <!-- Mode Switcher & Quick Utilities -->
+          <div class="flex items-center justify-between sm:justify-end gap-2">
+            <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200" role="tablist" aria-label="Portal Mode">
+              <button
+                id="tabClientBtn"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-white text-indigo-700 shadow-xs"
+              >
+                Client Portal
+              </button>
+              <button
+                id="tabOwnerBtn"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer text-slate-600 hover:text-slate-900"
+              >
+                Owner Upload Mode
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Non-blocking Toast / Status Banner -->
+    <div id="statusBanner" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+      <div id="statusBannerInner" class="flex items-center justify-between gap-3 px-4 py-3 rounded-xl border text-sm font-medium shadow-xs">
+        <div class="flex items-center gap-2.5">
+          <span id="statusIcon" class="shrink-0"></span>
+          <span id="statusMessage"></span>
+        </div>
+        <button id="closeBannerBtn" type="button" aria-label="Dismiss message" class="p-1 rounded-lg hover:bg-black/5 cursor-pointer text-current opacity-75 hover:opacity-100">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Hero & Summary Strip -->
+    <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2">
+      <div class="rounded-2xl bg-gradient-to-r from-indigo-900 via-indigo-800 to-slate-900 text-white p-5 sm:p-7 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-8 space-y-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-indigo-100 text-xs font-medium">
+              <span>Strictly Anchored to CBA (Grades 1 to 9)</span>
+              <span aria-hidden="true">•</span>
+              <span>Terms 1, 2 &amp; 3</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight leading-snug">
+              CBA Schemes of Work Ready for Instant Download
+            </h2>
+            <p class="text-sm sm:text-base text-indigo-100/90 max-w-2xl">
+              Curated and published by <strong class="font-semibold text-white">DAN THE SYSTEM</strong> for Lower Primary (Grades 1–3), Upper Primary (Grades 4–6), and Junior School (Grades 7–9). Filter by grade, term, or learning area and download in one click.
+            </p>
+          </div>
+
+          <!-- Live KPI Metrics -->
+          <div class="lg:col-span-4 grid grid-cols-3 gap-2.5 sm:gap-3">
+            <div class="rounded-xl bg-white/10 backdrop-blur-xs border border-white/15 p-3 text-center">
+              <div id="statTotalSchemes" class="text-xl sm:text-2xl font-extrabold text-white">0</div>
+              <div class="text-[11px] sm:text-xs text-indigo-200 font-medium mt-0.5">Schemes</div>
+            </div>
+            <div class="rounded-xl bg-white/10 backdrop-blur-xs border border-white/15 p-3 text-center">
+              <div id="statTotalDownloads" class="text-xl sm:text-2xl font-extrabold text-emerald-300">0</div>
+              <div class="text-[11px] sm:text-xs text-indigo-200 font-medium mt-0.5">Downloads</div>
+            </div>
+            <div class="rounded-xl bg-white/10 backdrop-blur-xs border border-white/15 p-3 text-center">
+              <div class="text-xl sm:text-2xl font-extrabold text-amber-300">1–9</div>
+              <div class="text-[11px] sm:text-xs text-indigo-200 font-medium mt-0.5">CBA Grades</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+
+      <!-- OWNER UPLOAD & MANAGEMENT SECTION (Hidden by default so clients see a clean portal) -->
+      <section id="ownerSection" class="hidden space-y-6" aria-label="Owner Upload and Management">
+        <!-- Owner Access Unlock Card (shown until unlocked in session) -->
+        <div id="ownerLockCard" class="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 shadow-xs max-w-xl mx-auto">
+          <div class="flex items-start gap-4">
+            <div class="h-12 w-12 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center shrink-0 border border-indigo-100">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+            </div>
+            <div class="flex-1 space-y-3">
+              <div>
+                <h3 class="text-lg font-bold text-slate-900">DAN THE SYSTEM — Owner Upload Access</h3>
+                <p class="text-sm text-slate-600 mt-0.5">
+                  Enter your Owner PIN to upload, manage, or back up CBA Schemes of Work. Default PIN is <span class="font-mono font-semibold text-slate-800 bg-slate-100 px-1.5 py-0.5 rounded">1234</span>.
+                </p>
+              </div>
+              <form id="ownerPinForm" class="flex flex-col sm:flex-row gap-2.5">
+                <input
+                  id="ownerPinInput"
+                  type="password"
+                  inputmode="numeric"
+                  maxlength="12"
+                  placeholder="Enter Owner PIN (default: 1234)"
+                  class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600"
+                  required
+                />
+                <button
+                  type="submit"
+                  class="px-5 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 active:scale-[0.99] text-white text-sm font-semibold transition cursor-pointer shadow-xs"
+                >
+                  Unlock Upload Panel
+                </button>
+              </form>
+              <p id="pinErrorMsg" class="hidden text-xs font-medium text-red-600">
+                Incorrect PIN. Please try again (default PIN is 1234).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Unlocked Owner Workspace -->
+        <div id="ownerWorkspace" class="hidden space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-indigo-50/70 border border-indigo-200/80 rounded-2xl px-4 py-3">
+            <div class="flex items-center gap-2.5">
+              <span class="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
+              <span class="text-sm font-semibold text-indigo-950">Owner Mode Active — DAN THE SYSTEM</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                id="exportJsonBtn"
+                type="button"
+                class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-semibold transition cursor-pointer"
+              >
+                Export Backup (.JSON)
+              </button>
+              <button
+                id="resetDemoBtn"
+                type="button"
+                class="px-3 py-1.5 rounded-lg bg-white hover:bg-amber-50 text-amber-800 border border-amber-300 text-xs font-semibold transition cursor-pointer"
+              >
+                Reset Demo Data
+              </button>
+              <button
+                id="lockOwnerBtn"
+                type="button"
+                class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition cursor-pointer"
+              >
+                Lock Panel
+              </button>
+            </div>
+          </div>
+
+          <!-- Upload New Scheme Form Card -->
+          <div class="rounded-2xl bg-white border border-slate-200 p-5 sm:p-7 shadow-xs">
+            <div class="border-b border-slate-100 pb-4 mb-5">
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900">Publish New CBA Scheme of Work</h3>
+              <p class="text-sm text-slate-500 mt-0.5">
+                Fill in the CBA grade (1–9), term, and learning area. Attach a file (PDF, DOC/DOCX, TXT) or draft a ready-to-download scheme text directly.
+              </p>
+            </div>
+
+            <form id="uploadSchemeForm" class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Grade Selector (Strictly Grade 1 to Grade 9) -->
+                <div>
+                  <label for="schemeGrade" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+                    CBA Grade (1–9) *
+                  </label>
+                  <select
+                    id="schemeGrade"
+                    required
+                    class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600"
+                  >
+                    <option value="">Select Grade 1–9</option>
+                    <option value="Grade 1">Grade 1 (Lower Primary)</option>
+                    <option value="Grade 2">Grade 2 (Lower Primary)</option>
+                    <option value="Grade 3">Grade 3 (Lower Primary)</option>
+                    <option value="Grade 4">Grade 4 (Upper Primary)</option>
+                    <option value="Grade 5">Grade 5 (Upper Primary)</option>
+                    <option value="Grade 6">Grade 6 (Upper Primary)</option>
+                    <option value="Grade 7">Grade 7 (Junior School)</option>
+                    <option value="Grade 8">Grade 8 (Junior School)</option>
+                    <option value="Grade 9">Grade 9 (Junior School)</option>
+                  </select>
+                </div>
+
+                <!-- Term Selector -->
+                <div>
+                  <label for="schemeTerm" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+                    Term *
+                  </label>
+                  <select
+                    id="schemeTerm"
+                    required
+                    class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600"
+                  >
+                    <option value="Term 1">Term 1</option>
+                    <option value="Term 2">Term 2</option>
+                    <option value="Term 3">Term 3</option>
+                  </select>
+                </div>
+
+                <!-- Learning Area / Subject -->
+                <div class="sm:col-span-2">
+                  <label for="schemeSubject" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+                    CBA Learning Area / Subject *
+                  </label>
+                  <select
+                    id="schemeSubject"
+                    required
+                    class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600"
+                  >
+                    <!-- Populated dynamically based on selected Grade level -->
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                <!-- Title -->
+                <div class="lg:col-span-2">
+                  <label for="schemeTitle" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+                    Scheme Title *
+                  </label>
+                  <input
+                    id="schemeTitle"
+                    type="text"
+                    required
+                    placeholder="e.g., Grade 7 Integrated Science Term 1 Complete Scheme of Work"
+                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600"
+                  />
+                </div>
+
+                <!-- Access / Pricing Label -->
+                <div>
+                  <label for="schemeAccessBadge" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+                    Access / Price Tag
+                  </label>
+                  <input
+                    id="schemeAccessBadge"
+                    type="text"
+                    value="Free Client Download"
+                    placeholder="e.g., Free Client Download or KES 150"
+                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600"
+                  />
+                </div>
+              </div>
+
+              <!-- Notes & File Attachment -->
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div>
+                  <label for="schemeNotes" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+                    Teacher Notes / Strands Covered
+                  </label>
+                  <textarea
+                    id="schemeNotes"
+                    rows="3"
+                    placeholder="Briefly highlight key CBA strands, sub-strands, weeks covered, or reference books..."
+                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600"
+                  ></textarea>
+                </div>
+
+                <div class="space-y-2">
+                  <label for="schemeFileInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-700">
+                    Attach Scheme File (PDF, DOC, DOCX, TXT)
+                  </label>
+                  <div class="rounded-xl border-2 border-dashed border-slate-300 hover:border-indigo-400 bg-slate-50/70 p-3.5 transition">
+                    <input
+                      id="schemeFileInput"
+                      type="file"
+                      accept=".pdf,.doc,.docx,.txt,.rtf"
+                      class="block w-full text-xs sm:text-sm text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 cursor-pointer"
+                    />
+                    <p id="selectedFileInfo" class="text-xs text-slate-500 mt-2">
+                      No file selected — a clean formatted CBA Scheme text file will be generated automatically from your title &amp; notes if left blank.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Submit Action -->
+              <div class="flex flex-wrap items-center justify-end gap-3 pt-2 border-t border-slate-100">
+                <button
+                  id="clearUploadFormBtn"
+                  type="button"
+                  class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold transition cursor-pointer"
+                >
+                  Clear Fields
+                </button>
+                <button
+                  type="submit"
+                  class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white text-sm font-semibold transition cursor-pointer shadow-xs inline-flex items-center gap-2"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                  </svg>
+                  Publish Scheme of Work
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Owner Inventory Table for Quick Deletion -->
+          <div class="rounded-2xl bg-white border border-slate-200 p-5 sm:p-6 shadow-xs">
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900">Published Schemes Inventory</h3>
+                <p class="text-xs sm:text-sm text-slate-500">Manage or remove schemes currently visible to clients.</p>
+              </div>
+              <span id="ownerInventoryCount" class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-700">0 items</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
+                <thead>
+                  <tr class="text-xs font-semibold uppercase tracking-wider text-slate-500 bg-slate-50">
+                    <th class="py-3 px-3 rounded-tl-lg">Grade &amp; Term</th>
+                    <th class="py-3 px-3">Learning Area</th>
+                    <th class="py-3 px-3">Title</th>
+                    <th class="py-3 px-3">Downloads</th>
+                    <th class="py-3 px-3 rounded-tr-lg text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="ownerInventoryBody" class="divide-y divide-slate-100">
+                  <!-- Populated via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CLIENT DOWNLOAD PORTAL SECTION -->
+      <section id="clientSection" class="space-y-6" aria-label="Client Download Portal">
+        <!-- Search & Multi-Filter Bar -->
+        <div class="rounded-2xl bg-white border border-slate-200 p-4 sm:p-6 shadow-xs space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+            <div>
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900">Browse &amp; Download CBA Schemes</h3>
+              <p class="text-xs sm:text-sm text-slate-500">
+                Select a grade from Grade 1 to Grade 9, refine by term or learning area, and click Download.
+              </p>
+            </div>
+            <button
+              id="resetFiltersBtn"
+              type="button"
+              class="self-start md:self-auto px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 transition cursor-pointer"
+            >
+              Reset All Filters
+            </button>
+          </div>
+
+          <!-- Quick Grade Pill Selector (Grades 1–9) -->
+          <div class="space-y-2">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Quick Grade Filter</span>
+            <div id="gradePillsContainer" class="flex flex-wrap gap-1.5 sm:gap-2" role="group" aria-label="Filter by Grade 1 to 9">
+              <!-- Grade pills populated via JS -->
+            </div>
+          </div>
+
+          <!-- Search + Term + Learning Area Controls -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 pt-1">
+            <!-- Instant Search Input -->
+            <div class="lg:col-span-6 relative">
+              <label for="searchInput" class="sr-only">Search schemes of work</label>
+              <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+              </svg>
+              <input
+                id="searchInput"
+                type="search"
+                placeholder="Search by topic, strand, subject, or grade (e.g. Grade 4, Fractions, Integrated Science)..."
+                class="w-full rounded-xl border border-slate-300 pl-10 pr-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600"
+              />
+            </div>
+
+            <!-- Term Filter -->
+            <div class="lg:col-span-3">
+              <label for="filterTermSelect" class="sr-only">Filter by Term</label>
+              <select
+                id="filterTermSelect"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600"
+              >
+                <option value="ALL">All Terms (Terms 1–3)</option>
+                <option value="Term 1">Term 1</option>
+                <option value="Term 2">Term 2</option>
+                <option value="Term 3">Term 3</option>
+              </select>
+            </div>
+
+            <!-- Learning Area Filter -->
+            <div class="lg:col-span-3">
+              <label for="filterSubjectSelect" class="sr-only">Filter by Learning Area</label>
+              <select
+                id="filterSubjectSelect"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600"
+              >
+                <option value="ALL">All Learning Areas</option>
+                <!-- Options populated via JS -->
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Results Header -->
+        <div class="flex items-center justify-between gap-2">
+          <p id="resultsCountText" class="text-sm font-semibold text-slate-700">
+            Showing schemes...
+          </p>
+          <span class="text-xs text-slate-500 hidden sm:inline">
+            Click <strong>Download</strong> on any scheme card to save immediately.
+          </span>
+        </div>
+
+        <!-- Schemes Grid -->
+        <div id="schemesGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+          <!-- Scheme cards rendered dynamically via JS -->
+        </div>
+
+        <!-- Empty State (shown when filters match 0 schemes) -->
+        <div id="emptyState" class="hidden rounded-2xl bg-white border border-dashed border-slate-300 p-10 text-center space-y-3">
+          <div class="mx-auto h-12 w-12 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+          </div>
+          <h4 class="text-base font-bold text-slate-900">No CBA Schemes Match Your Filter</h4>
+          <p class="text-sm text-slate-500 max-w-md mx-auto">
+            Try clearing your search term or selecting another Grade (1–9), Term, or Learning Area.
+          </p>
+          <button
+            id="emptyResetBtn"
+            type="button"
+            class="mt-1 px-4 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-semibold transition cursor-pointer"
+          >
+            Show All Grades (1–9)
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Clean Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-500">
+        <div>
+          <strong class="font-semibold text-slate-800">DAN THE SYSTEM</strong> • CBA Curriculum Schemes of Work (Grades 1 to 9)
+        </div>
+        <div>
+          Stored locally in browser for instant access &amp; offline persistence.
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    /**
+     * DAN THE SYSTEM — CBA Schemes of Work Portal (Grades 1 to 9)
+     * Self-contained client & owner portal with localStorage persistence,
+     * real file blob/data-URL downloads, search & multi-filter support.
+     */
+    (function () {
+      "use strict";
+
+      // Storage keys & default owner PIN
+      const STORAGE_KEY = "dan_the_system_cba_schemes_v1";
+      const OWNER_PIN = "1234";
+
+      // Strict Grade 1 to Grade 9 definitions and CBA learning areas by tier
+      const ALL_GRADES = [
+        "Grade 1", "Grade 2", "Grade 3",
+        "Grade 4", "Grade 5", "Grade 6",
+        "Grade 7", "Grade 8", "Grade 9"
+      ];
+
+      const CBA_LEARNING_AREAS_BY_TIER = {
+        lowerPrimary: [ // Grades 1–3
+          "Mathematics",
+          "English",
+          "Kiswahili",
+          "Environmental Activities",
+          "Creative Activities",
+          "Religious Education"
+        ],
+        upperPrimary: [ // Grades 4–6
+          "Mathematics",
+          "English",
+          "Kiswahili",
+          "Science & Technology",
+          "Social Studies",
+          "Agriculture & Nutrition",
+          "Creative Arts",
+          "Religious Education"
+        ],
+        juniorSchool: [ // Grades 7–9
+          "Mathematics",
+          "English",
+          "Kiswahili",
+          "Integrated Science",
+          "Social Studies",
+          "Agriculture & Nutrition",
+          "Pre-Technical Studies",
+          "Creative Arts & Sports",
+          "Religious Education"
+        ]
+      };
+
+      // Pre-populated sample CBA Schemes of Work across Grades 1–9
+      const DEMO_SCHEMES = [
+        {
+          id: "cba-g1-env-t1",
+          grade: "Grade 1",
+          term: "Term 1",
+          subject: "Environmental Activities",
+          title: "Grade 1 Environmental Activities Term 1 Scheme of Work",
+          notes: "Covers Our Home, Family Members, Plants & Animals in the Immediate Environment, and Weather.",
+          accessBadge: "Free Client Download",
+          fileName: "Grade_1_Environmental_Activities_Term_1_Dan_The_System.txt",
+          fileType: "text/plain",
+          fileSizeLabel: "14 KB",
+          downloads: 42,
+          createdAt: "2026-01-12T08:00:00.000Z",
+          generatedContent:
+            "DAN THE SYSTEM — CBA SCHEME OF WORK\n" +
+            "====================================\n" +
+            "Grade: Grade 1 (Lower Primary)\n" +
+            "Term: Term 1\n" +
+            "Learning Area: Environmental Activities\n" +
+            "Title: Grade 1 Environmental Activities Term 1 Scheme of Work\n\n" +
+            "Strands & Weekly Breakdown:\n" +
+            "- Week 1–2: Myself and Our Home (Personal hygiene & safety)\n" +
+            "- Week 3–5: Our Family & School Environment\n" +
+            "- Week 6–8: Plants and Animals Around Us\n" +
+            "- Week 9–11: Weather and Caring for the Environment\n" +
+            "- Week 12: CBA Formative Assessment & Review\n"
+        },
+        {
+          id: "cba-g2-math-t1",
+          grade: "Grade 2",
+          term: "Term 1",
+          subject: "Mathematics",
+          title: "Grade 2 Mathematics Term 1 CBA Scheme of Work",
+          notes: "Includes Numbers up to 100, Place Value, Addition & Subtraction within 100, and Measurement.",
+          accessBadge: "Free Client Download",
+          fileName: "Grade_2_Mathematics_Term_1_Dan_The_System.txt",
+          fileType: "text/plain",
+          fileSizeLabel: "16 KB",
+          downloads: 31,
+          createdAt: "2026-01-14T09:15:00.000Z",
+          generatedContent:
+            "DAN THE SYSTEM — CBA SCHEME OF WORK\n" +
+            "====================================\n" +
+            "Grade: Grade 2 (Lower Primary)\n" +
+            "Term: Term 1\n" +
+            "Learning Area: Mathematics\n" +
+            "Title: Grade 2 Mathematics Term 1 CBA Scheme of Work\n\n" +
+            "Strands & Learning Experiences:\n" +
+            "- Numbers: Counting, reading, writing & place value (Tens and Ones)\n" +
+            "- Operations: Basic addition and subtraction strategies\n" +
+            "- Measurement: Length, mass, and capacity using non-standard & standard units\n"
+        },
+        {
+          id: "cba-g4-sci-t2",
+          grade: "Grade 4",
+          term: "Term 2",
+          subject: "Science & Technology",
+          title: "Grade 4 Science & Technology Term 2 Scheme of Work",
+          notes: "Focuses on Living Things (Plants & Animals), Matter & States, Force & Energy, and Digital Literacy.",
+          accessBadge: "Free Client Download",
+          fileName: "Grade_4_Science_Technology_Term_2_Dan_The_System.txt",
+          fileType: "text/plain",
+          fileSizeLabel: "19 KB",
+          downloads: 57,
+          createdAt: "2026-05-04T10:30:00.000Z",
+          generatedContent:
+            "DAN THE SYSTEM — CBA SCHEME OF WORK\n" +
+            "====================================\n" +
+            "Grade: Grade 4 (Upper Primary)\n" +
+            "Term: Term 2\n" +
+            "Learning Area: Science & Technology\n" +
+            "Title: Grade 4 Science & Technology Term 2 Scheme of Work\n\n" +
+            "Core CBA Strands:\n" +
+            "- Living Things: Characteristics of plants and vertebrates/invertebrates\n" +
+            "- Matter: Solids, liquids, and gases properties\n" +
+            "- Force & Energy: Sources of light and sound\n"
+        },
+        {
+          id: "cba-g6-agr-t2",
+          grade: "Grade 6",
+          term: "Term 2",
+          subject: "Agriculture & Nutrition",
+          title: "Grade 6 Agriculture & Nutrition Term 2 Scheme of Work",
+          notes: "Covers Soil Conservation, Kitchen Gardening, Food Preservation, and Balanced Meal Planning.",
+          accessBadge: "Free Client Download",
+          fileName: "Grade_6_Agriculture_Nutrition_Term_2_Dan_The_System.txt",
+          fileType: "text/plain",
+          fileSizeLabel: "15 KB",
+          downloads: 29,
+          createdAt: "2026-05-08T11:00:00.000Z",
+          generatedContent:
+            "DAN THE SYSTEM — CBA SCHEME OF WORK\n" +
+            "====================================\n" +
+            "Grade: Grade 6 (Upper Primary)\n" +
+            "Term: Term 2\n" +
+            "Learning Area: Agriculture & Nutrition\n" +
+            "Title: Grade 6 Agriculture & Nutrition Term 2 Scheme of Work\n\n" +
+            "Highlights:\n" +
+            "- Controlling soil erosion with cover crops and contour bunds\n" +
+            "- Crop management & domestic animal care\n" +
+            "- Hygienic food handling and nutritional planning\n"
+        },
+        {
+          id: "cba-g7-pretech-t1",
+          grade: "Grade 7",
+          term: "Term 1",
+          subject: "Pre-Technical Studies",
+          title: "Grade 7 Pre-Technical Studies Term 1 CBA Scheme",
+          notes: "Introduces Technical Drawing, Safety in Work Environments, Materials, and Basic Computing.",
+          accessBadge: "Free Client Download",
+          fileName: "Grade_7_Pre_Technical_Studies_Term_1_Dan_The_System.txt",
+          fileType: "text/plain",
+          fileSizeLabel: "18 KB",
+          downloads: 64,
+          createdAt: "2026-01-19T13:20:00.000Z",
+          generatedContent:
+            "DAN THE SYSTEM — CBA SCHEME OF WORK\n" +
+            "====================================\n" +
+            "Grade: Grade 7 (Junior School)\n" +
+            "Term: Term 1\n" +
+            "Learning Area: Pre-Technical Studies\n" +
+            "Title: Grade 7 Pre-Technical Studies Term 1 CBA Scheme\n\n" +
+            "Strands:\n" +
+            "- Foundations of Pre-Technical Studies & Workplace Safety\n" +
+            "- Dimensioning, sketching, and orthographic projection basics\n" +
+            "- Metallic and non-metallic materials\n"
+        },
+        {
+          id: "cba-g9-intsci-t1",
+          grade: "Grade 9",
+          term: "Term 1",
+          subject: "Integrated Science",
+          title: "Grade 9 Integrated Science Term 1 Complete Scheme of Work",
+          notes: "Junior School Grade 9 CBA scheme covering Mixtures & Elements, Cell Biology, Electricity, and Magnetism.",
+          accessBadge: "Free Client Download",
+          fileName: "Grade_9_Integrated_Science_Term_1_Dan_The_System.txt",
+          fileType: "text/plain",
+          fileSizeLabel: "22 KB",
+          downloads: 88,
+          createdAt: "2026-01-22T14:45:00.000Z",
+          generatedContent:
+            "DAN THE SYSTEM — CBA SCHEME OF WORK\n" +
+            "====================================\n" +
+            "Grade: Grade 9 (Junior School)\n" +
+            "Term: Term 1\n" +
+            "Learning Area: Integrated Science\n" +
+            "Title: Grade 9 Integrated Science Term 1 Complete Scheme of Work\n\n" +
+            "Strands & Competencies:\n" +
+            "- Mixtures, Elements & Compounds (Periodic table & bonding)\n" +
+            "- Living Things & Their Environment (Reproduction, respiration & ecology)\n" +
+            "- Force & Energy (Electric circuits, resistance & electromagnetism)\n"
+        }
+      ];
+
+      // Application State
+      const state = {
+        schemes: [],
+        activeMode: "client", // "client" | "owner"
+        ownerUnlocked: false,
+        selectedGrade: "ALL", // "ALL" or "Grade 1".."Grade 9"
+        selectedTerm: "ALL",
+        selectedSubject: "ALL",
+        searchQuery: "",
+        attachedFileData: null // { name, type, sizeLabel, dataUrl }
+      };
+
+      // DOM Element References
+      const els = {
+        tabClientBtn: document.getElementById("tabClientBtn"),
+        tabOwnerBtn: document.getElementById("tabOwnerBtn"),
+        clientSection: document.getElementById("clientSection"),
+        ownerSection: document.getElementById("ownerSection"),
+        ownerLockCard: document.getElementById("ownerLockCard"),
+        ownerWorkspace: document.getElementById("ownerWorkspace"),
+        ownerPinForm: document.getElementById("ownerPinForm"),
+        ownerPinInput: document.getElementById("ownerPinInput"),
+        pinErrorMsg: document.getElementById("pinErrorMsg"),
+        lockOwnerBtn: document.getElementById("lockOwnerBtn"),
+        exportJsonBtn: document.getElementById("exportJsonBtn"),
+        resetDemoBtn: document.getElementById("resetDemoBtn"),
+        uploadSchemeForm: document.getElementById("uploadSchemeForm"),
+        clearUploadFormBtn: document.getElementById("clearUploadFormBtn"),
+        schemeGrade: document.getElementById("schemeGrade"),
+        schemeTerm: document.getElementById("schemeTerm"),
+        schemeSubject: document.getElementById("schemeSubject"),
+        schemeTitle: document.getElementById("schemeTitle"),
+        schemeAccessBadge: document.getElementById("schemeAccessBadge"),
+        schemeNotes: document.getElementById("schemeNotes"),
+        schemeFileInput: document.getElementById("schemeFileInput"),
+        selectedFileInfo: document.getElementById("selectedFileInfo"),
+        ownerInventoryBody: document.getElementById("ownerInventoryBody"),
+        ownerInventoryCount: document.getElementById("ownerInventoryCount"),
+        gradePillsContainer: document.getElementById("gradePillsContainer"),
+        searchInput: document.getElementById("searchInput"),
+        filterTermSelect: document.getElementById("filterTermSelect"),
+        filterSubjectSelect: document.getElementById("filterSubjectSelect"),
+        resetFiltersBtn: document.getElementById("resetFiltersBtn"),
+        emptyResetBtn: document.getElementById("emptyResetBtn"),
+        schemesGrid: document.getElementById("schemesGrid"),
+        emptyState: document.getElementById("emptyState"),
+        resultsCountText: document.getElementById("resultsCountText"),
+        statTotalSchemes: document.getElementById("statTotalSchemes"),
+        statTotalDownloads: document.getElementById("statTotalDownloads"),
+        statusBanner: document.getElementById("statusBanner"),
+        statusBannerInner: document.getElementById("statusBannerInner"),
+        statusIcon: document.getElementById("statusIcon"),
+        statusMessage: document.getElementById("statusMessage"),
+        closeBannerBtn: document.getElementById("closeBannerBtn")
+      };
+
+      /**
+       * Show non-blocking status banner instead of alert().
+       * @param {string} message
+       * @param {"success"|"info"|"warning"|"error"} type
+       */
+      function showStatus(message, type = "success") {
+        const styles = {
+          success: "bg-emerald-50 text-emerald-900 border-emerald-200",
+          info: "bg-indigo-50 text-indigo-900 border-indigo-200",
+          warning: "bg-amber-50 text-amber-900 border-amber-200",
+          error: "bg-red-50 text-red-900 border-red-200"
+        };
+        const icons = {
+          success: "✓",
+          info: "ℹ",
+          warning: "!",
+          error: "✕"
+        };
+
+        els.statusBannerInner.className = `flex items-center justify-between gap-3 px-4 py-3 rounded-xl border text-sm font-medium shadow-xs ${styles[type] || styles.info}`;
+        els.statusIcon.textContent = icons[type] || "ℹ";
+        els.statusMessage.textContent = message;
+        els.statusBanner.classList.remove("hidden");
+      }
+
+      function hideStatus() {
+        els.statusBanner.classList.add("hidden");
+      }
+
+      /**
+       * Escape HTML to prevent XSS when inserting user-supplied strings.
+       */
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return "";
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#039;");
+      }
+
+      /**
+       * Format byte count cleanly into KB / MB.
+       */
+      function formatFileSize(bytes) {
+        if (!bytes || bytes <= 0) return "10 KB";
+        if (bytes < 1024) return `${bytes} B`;
+        const kb = bytes / 1024;
+        if (kb < 1024) return `${Math.max(1, Math.round(kb))} KB`;
+        return `${(kb / 1024).toFixed(1)} MB`;
+      }
+
+      /**
+       * Determine CBA school tier for a given grade string ("Grade 1" .. "Grade 9").
+       */
+      function getGradeTier(grade) {
+        const num = parseInt(String(grade).replace(/\D+/g, ""), 10);
+        if (num >= 1 && num <= 3) return "lowerPrimary";
+        if (num >= 4 && num <= 6) return "upperPrimary";
+        return "juniorSchool";
+      }
+
+      /**
+       * Get all unique learning areas across CBA Grades 1–9 for the filter dropdown.
+       */
+      function getAllCbaLearningAreas() {
+        const set = new Set([
+          ...CBA_LEARNING_AREAS_BY_TIER.lowerPrimary,
+          ...CBA_LEARNING_AREAS_BY_TIER.upperPrimary,
+          ...CBA_LEARNING_AREAS_BY_TIER.juniorSchool
+        ]);
+        state.schemes.forEach((s) => {
+          if (s.subject) set.add(s.subject);
+        });
+        return Array.from(set).sort((a, b) => a.localeCompare(b));
+      }
+
+      /**
+       * Populate the upload form's Learning Area dropdown based on selected Grade.
+       */
+      function populateUploadSubjectOptions(gradeValue) {
+        const previousVal = els.schemeSubject.value;
+        const areas = gradeValue
+          ? CBA_LEARNING_AREAS_BY_TIER[getGradeTier(gradeValue)]
+          : getAllCbaLearningAreas();
+
+        els.schemeSubject.innerHTML = areas
+          .map((area) => `<option value="${escapeHtml(area)}">${escapeHtml(area)}</option>`)
+          .join("");
+
+        if (previousVal && areas.includes(previousVal)) {
+          els.schemeSubject.value = previousVal;
+        }
+      }
+
+      /**
+       * Populate the Client Portal Learning Area filter dropdown.
+       */
+      function populateFilterSubjectOptions() {
+        const current = state.selectedSubject;
+        const areas = getAllCbaLearningAreas();
+        els.filterSubjectSelect.innerHTML =
+          `<option value="ALL">All Learning Areas</option>` +
+          areas.map((area) => `<option value="${escapeHtml(area)}">${escapeHtml(area)}</option>`).join("");
+
+        if (current && Array.from(els.filterSubjectSelect.options).some((o) => o.value === current)) {
+          els.filterSubjectSelect.value = current;
+        } else {
+          state.selectedSubject = "ALL";
+          els.filterSubjectSelect.value = "ALL";
+        }
+      }
+
+      /**
+       * Load schemes from localStorage, falling back to DEMO_SCHEMES safely.
+       */
+      function loadSchemes() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            state.schemes = [...DEMO_SCHEMES];
+            saveSchemes();
+            return;
+          }
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            state.schemes = parsed;
+          } else {
+            state.schemes = [...DEMO_SCHEMES];
+            saveSchemes();
+          }
+        } catch (err) {
+          console.error("Error reading schemes from localStorage:", err);
+          state.schemes = [...DEMO_SCHEMES];
+          showStatus("Could not read saved browser storage; loaded demo CBA schemes.", "warning");
+        }
+      }
+
+      /**
+       * Persist current schemes array to localStorage.
+       */
+      function saveSchemes() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.schemes));
+        } catch (err) {
+          console.error("Error saving schemes to localStorage:", err);
+          showStatus("Browser storage quota reached. Large files may not persist across reloads.", "warning");
+        }
+      }
+
+      /**
+       * Render quick filter pills for All Grades and Grades 1 through 9.
+       */
+      function renderGradePills() {
+        const options = ["ALL", ...ALL_GRADES];
+        els.gradePillsContainer.innerHTML = options
+          .map((grade) => {
+            const isActive = state.selectedGrade === grade;
+            const label = grade === "ALL" ? "All Grades (1–9)" : grade;
+            const activeClasses = "bg-indigo-700 text-white border-indigo-700 shadow-2xs";
+            const inactiveClasses = "bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-800 border-slate-200";
+            return `
+              <button
+                type="button"
+                data-grade="${escapeHtml(grade)}"
+                aria-pressed="${isActive}"
+                class="grade-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer ${isActive ? activeClasses : inactiveClasses}"
+              >
+                ${escapeHtml(label)}
+              </button>
+            `;
+          })
+          .join("");
+
+        els.gradePillsContainer.querySelectorAll(".grade-pill").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.selectedGrade = btn.getAttribute("data-grade") || "ALL";
+            renderGradePills();
+            renderClientSchemes();
+          });
+        });
+      }
+
+      /**
+       * Update top summary KPIs (total schemes, total downloads).
+       */
+      function updateStats() {
+        const totalSchemes = state.schemes.length;
+        const totalDownloads = state.schemes.reduce((sum, item) => sum + (Number(item.downloads) || 0), 0);
+        els.statTotalSchemes.textContent = String(totalSchemes);
+        els.statTotalDownloads.textContent = String(totalDownloads);
+      }
+
+      /**
+       * Filter schemes based on Grade (1–9), Term, Learning Area, and search query.
+       */
+      function getFilteredSchemes() {
+        const q = state.searchQuery.trim().toLowerCase();
+
+        return state.schemes.filter((scheme) => {
+          if (state.selectedGrade !== "ALL" && scheme.grade !== state.selectedGrade) {
+            return false;
+          }
+          if (state.selectedTerm !== "ALL" && scheme.term !== state.selectedTerm) {
+            return false;
+          }
+          if (state.selectedSubject !== "ALL" && scheme.subject !== state.selectedSubject) {
+            return false;
+          }
+          if (q) {
+            const haystack = [
+              scheme.grade,
+              scheme.term,
+              scheme.subject,
+              scheme.title,
+              scheme.notes || "",
+              scheme.fileName || ""
+            ]
+              .join(" ")
+              .toLowerCase();
+            if (!haystack.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      /**
+       * Render Client Download Portal cards.
+       */
+      function renderClientSchemes() {
+        const filtered = getFilteredSchemes();
+        els.resultsCountText.textContent =
+          filtered.length === 1
+            ? "Showing 1 CBA Scheme of Work"
+            : `Showing ${filtered.length} CBA Schemes of Work`;
+
+        if (filtered.length === 0) {
+          els.schemesGrid.innerHTML = "";
+          els.emptyState.classList.remove("hidden");
+          return;
+        }
+
+        els.emptyState.classList.add("hidden");
+        els.schemesGrid.innerHTML = filtered
+          .map((scheme) => {
+            const badgeText = scheme.accessBadge && scheme.accessBadge.trim()
+              ? scheme.accessBadge.trim()
+              : "Free Client Download";
+            const isFreeBadge = badgeText.toLowerCase().includes("free");
+            const badgeStyle = isFreeBadge
+              ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+              : "bg-amber-50 text-amber-800 border-amber-200";
+
+            return `
+              <article class="rounded-2xl bg-white border border-slate-200 hover:border-indigo-300 p-5 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-4">
+                <div class="space-y-3">
+                  <!-- Grade, Term & Access Badges -->
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-800 border border-indigo-100">
+                        ${escapeHtml(scheme.grade)}
+                      </span>
+                      <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">
+                        ${escapeHtml(scheme.term)}
+                      </span>
+                    </div>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${badgeStyle}">
+                      ${escapeHtml(badgeText)}
+                    </span>
+                  </div>
+
+                  <!-- Learning Area & Title -->
+                  <div>
+                    <div class="text-xs font-semibold uppercase tracking-wider text-indigo-600 mb-1">
+                      ${escapeHtml(scheme.subject)}
+                    </div>
+                    <h4 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+                      ${escapeHtml(scheme.title)}
+                    </h4>
+                  </div>
+
+                  <!-- Notes -->
+                  <p class="text-sm text-slate-600 leading-relaxed line-clamp-3">
+                    ${escapeHtml(scheme.notes || "Aligned to Competency-Based Assessment (CBA) curriculum strands and learning outcomes.")}
+                  </p>
+                </div>
+
+                <!-- Footer Metadata & One-Click Download -->
+                <div class="pt-3.5 border-t border-slate-100 space-y-3">
+                  <div class="flex items-center justify-between text-xs text-slate-500">
+                    <span class="truncate max-w-[65%]" title="${escapeHtml(scheme.fileName || "Scheme")}">
+                      📄 ${escapeHtml(scheme.fileName || "Scheme_of_Work.txt")} (${escapeHtml(scheme.fileSizeLabel || "12 KB")})
+                    </span>
+                    <span class="font-semibold text-slate-700 shrink-0">
+                      ⬇ ${Number(scheme.downloads) || 0}
+                    </span>
+                  </div>
+
+                  <button
+                    type="button"
+                    data-download-id="${escapeHtml(scheme.id)}"
+                    class="download-scheme-btn w-full py-2.5 px-4 rounded-xl bg-indigo-700 hover:bg-indigo-800 active:scale-[0.99] text-white text-sm font-semibold transition cursor-pointer shadow-xs inline-flex items-center justify-center gap-2"
+                  >
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                    </svg>
+                    Download Scheme
+                  </button>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        // Bind download buttons
+        els.schemesGrid.querySelectorAll(".download-scheme-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-download-id");
+            handleDownloadScheme(id);
+          });
+        });
+      }
+
+      /**
+       * Render Owner Inventory table for quick removal and monitoring.
+       */
+      function renderOwnerInventory() {
+        els.ownerInventoryCount.textContent =
+          state.schemes.length === 1 ? "1 item" : `${state.schemes.length} items`;
+
+        if (state.schemes.length === 0) {
+          els.ownerInventoryBody.innerHTML = `
+            <tr>
+              <td colspan="5" class="py-6 px-3 text-center text-sm text-slate-500">
+                No CBA schemes published yet. Use the form above to upload your first scheme.
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        els.ownerInventoryBody.innerHTML = state.schemes
+          .map((scheme) => `
+            <tr class="hover:bg-slate-50/80">
+              <td class="py-3 px-3 whitespace-nowrap">
+                <span class="font-semibold text-slate-900">${escapeHtml(scheme.grade)}</span>
+                <span class="text-xs text-slate-500 ml-1">• ${escapeHtml(scheme.term)}</span>
+              </td>
+              <td class="py-3 px-3 whitespace-nowrap text-slate-700 font-medium">${escapeHtml(scheme.subject)}</td>
+              <td class="py-3 px-3 text-slate-900 font-medium max-w-xs truncate" title="${escapeHtml(scheme.title)}">${escapeHtml(scheme.title)}</td>
+              <td class="py-3 px-3 whitespace-nowrap text-slate-700 font-semibold">${Number(scheme.downloads) || 0}</td>
+              <td class="py-3 px-3 whitespace-nowrap text-right">
+                <button
+                  type="button"
+                  data-delete-id="${escapeHtml(scheme.id)}"
+                  class="delete-scheme-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-red-700 hover:bg-red-50 border border-red-200 transition cursor-pointer"
+                >
+                  Delete
+                </button>
+              </td>
+            </tr>
+          `)
+          .join("");
+
+        els.ownerInventoryBody.querySelectorAll(".delete-scheme-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-delete-id");
+            handleDeleteScheme(id);
+          });
+        });
+      }
+
+      /**
+       * Trigger a real browser file download using Blob or uploaded data URL,
+       * and increment the scheme's download counter.
+       */
+      function handleDownloadScheme(schemeId) {
+        try {
+          const idx = state.schemes.findIndex((s) => s.id === schemeId);
+          if (idx === -1) {
+            showStatus("Scheme not found.", "error");
+            return;
+          }
+
+          const scheme = state.schemes[idx];
+          const safeFileName = (scheme.fileName || `${scheme.grade}_${scheme.subject}_Scheme.txt`)
+            .replace(/[^a-zA-Z0-9._-]/g, "_");
+
+          const link = document.createElement("a");
+          if (scheme.dataUrl) {
+            link.href = scheme.dataUrl;
+          } else {
+            const textBody =
+              scheme.generatedContent ||
+              `DAN THE SYSTEM — CBA SCHEME OF WORK\n` +
+                `Grade: ${scheme.grade}\n` +
+                `Term: ${scheme.term}\n` +
+                `Learning Area: ${scheme.subject}\n` +
+                `Title: ${scheme.title}\n` +
+                `Notes: ${scheme.notes || "Aligned to CBA curriculum."}\n`;
+            const blob = new Blob([textBody], { type: scheme.fileType || "text/plain;charset=utf-8" });
+            const objectUrl = URL.createObjectURL(blob);
+            link.href = objectUrl;
+            setTimeout(() => URL.revokeObjectURL(objectUrl), 4000);
+          }
+
+          link.download = safeFileName;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+
+          // Increment download count and persist
+          state.schemes[idx] = {
+            ...scheme,
+            downloads: (Number(scheme.downloads) || 0) + 1
+          };
+          saveSchemes();
+          updateStats();
+          renderClientSchemes();
+          if (state.ownerUnlocked) {
+            renderOwnerInventory();
+          }
+
+          showStatus(`Downloading "${scheme.title}" (${safeFileName}).`, "success");
+        } catch (err) {
+          console.error("Download failed:", err);
+          showStatus("Unable to start download in this browser context.", "error");
+        }
+      }
+
+      /**
+       * Delete a scheme from the owner inventory.
+       */
+      function handleDeleteScheme(schemeId) {
+        const target = state.schemes.find((s) => s.id === schemeId);
+        state.schemes = state.schemes.filter((s) => s.id !== schemeId);
+        saveSchemes();
+        updateStats();
+        populateFilterSubjectOptions();
+        renderClientSchemes();
+        renderOwnerInventory();
+        showStatus(`Removed "${target ? target.title : "scheme"}" from the portal.`, "info");
+      }
+
+      /**
+       * Switch between Client Portal and Owner Upload Mode.
+       */
+      function setActiveMode(mode) {
+        state.activeMode = mode;
+        const isClient = mode === "client";
+
+        els.tabClientBtn.setAttribute("aria-selected", String(isClient));
+        els.tabOwnerBtn.setAttribute("aria-selected", String(!isClient));
+
+        if (isClient) {
+          els.tabClientBtn.className = "px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-white text-indigo-700 shadow-xs";
+          els.tabOwnerBtn.className = "px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer text-slate-600 hover:text-slate-900";
+          els.clientSection.classList.remove("hidden");
+          els.ownerSection.classList.add("hidden");
+        } else {
+          els.tabOwnerBtn.className = "px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-white text-indigo-700 shadow-xs";
+          els.tabClientBtn.className = "px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer text-slate-600 hover:text-slate-900";
+          els.ownerSection.classList.remove("hidden");
+          els.clientSection.classList.add("hidden");
+          syncOwnerLockUi();
+        }
+      }
+
+      /**
+       * Update Owner Lock Card vs Workspace visibility.
+       */
+      function syncOwnerLockUi() {
+        if (state.ownerUnlocked) {
+          els.ownerLockCard.classList.add("hidden");
+          els.ownerWorkspace.classList.remove("hidden");
+          renderOwnerInventory();
+        } else {
+          els.ownerLockCard.classList.remove("hidden");
+          els.ownerWorkspace.classList.add("hidden");
+        }
+      }
+
+      /**
+       * Reset upload form state & selected file preview.
+       */
+      function resetUploadForm() {
+        els.uploadSchemeForm.reset();
+        els.schemeAccessBadge.value = "Free Client Download";
+        state.attachedFileData = null;
+        els.selectedFileInfo.textContent =
+          "No file selected — a clean formatted CBA Scheme text file will be generated automatically from your title & notes if left blank.";
+        populateUploadSubjectOptions(els.schemeGrade.value);
+      }
+
+      /**
+       * Export all schemes as a JSON backup file.
+       */
+      function exportBackupJson() {
+        try {
+          const payload = {
+            owner: "DAN THE SYSTEM",
+            curriculum: "CBA Curriculum (Grades 1–9)",
+            exportedAt: new Date().toISOString(),
+            schemes: state.schemes
+          };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "DAN_THE_SYSTEM_CBA_Schemes_Backup.json";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+          showStatus("Exported JSON backup of all CBA schemes.", "success");
+        } catch (err) {
+          console.error("Export error:", err);
+          showStatus("Failed to export JSON backup.", "error");
+        }
+      }
+
+      /**
+       * Reset back to pre-populated demo schemes across Grades 1–9.
+       */
+      function resetDemoData() {
+        state.schemes = [...DEMO_SCHEMES];
+        saveSchemes();
+        updateStats();
+        populateFilterSubjectOptions();
+        renderClientSchemes();
+        renderOwnerInventory();
+        showStatus("Restored pre-populated CBA demo schemes (Grades 1–9).", "info");
+      }
+
+      /**
+       * Bind all DOM event listeners.
+       */
+      function bindEvents() {
+        els.closeBannerBtn.addEventListener("click", hideStatus);
+
+        els.tabClientBtn.addEventListener("click", () => setActiveMode("client"));
+        els.tabOwnerBtn.addEventListener("click", () => setActiveMode("owner"));
+
+        // Owner PIN unlock
+        els.ownerPinForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const pin = els.ownerPinInput.value.trim();
+          if (pin === OWNER_PIN) {
+            state.ownerUnlocked = true;
+            els.pinErrorMsg.classList.add("hidden");
+            els.ownerPinInput.value = "";
+            syncOwnerLockUi();
+            showStatus("Owner Upload Panel unlocked for DAN THE SYSTEM.", "success");
+          } else {
+            els.pinErrorMsg.classList.remove("hidden");
+          }
+        });
+
+        els.lockOwnerBtn.addEventListener("click", () => {
+          state.ownerUnlocked = false;
+          syncOwnerLockUi();
+          showStatus("Owner Upload Panel locked.", "info");
+        });
+
+        els.exportJsonBtn.addEventListener("click", exportBackupJson);
+        els.resetDemoBtn.addEventListener("click", resetDemoData);
+
+        // Grade change in upload form updates suggested CBA learning areas
+        els.schemeGrade.addEventListener("change", () => {
+          populateUploadSubjectOptions(els.schemeGrade.value);
+        });
+
+        // File attachment handler
+        els.schemeFileInput.addEventListener("change", () => {
+          const file = els.schemeFileInput.files && els.schemeFileInput.files[0];
+          if (!file) {
+            state.attachedFileData = null;
+            els.selectedFileInfo.textContent =
+              "No file selected — a clean formatted CBA Scheme text file will be generated automatically from your title & notes if left blank.";
+            return;
+          }
+
+          // Guard against huge files slowing down localStorage
+          if (file.size > 2.5 * 1024 * 1024) {
+            showStatus("Please attach a file smaller than 2.5 MB for reliable browser storage.", "warning");
+            els.schemeFileInput.value = "";
+            state.attachedFileData = null;
+            return;
+          }
+
+          const reader = new FileReader();
+          reader.onload = () => {
+            state.attachedFileData = {
+              name: file.name,
+              type: file.type || "application/octet-stream",
+              sizeLabel: formatFileSize(file.size),
+              dataUrl: reader.result
+            };
+            els.selectedFileInfo.textContent = `Attached: ${file.name} (${formatFileSize(file.size)})`;
+          };
+          reader.onerror = () => {
+            showStatus("Could not read selected file.", "error");
+          };
+          reader.readAsDataURL(file);
+        });
+
+        els.clearUploadFormBtn.addEventListener("click", resetUploadForm);
+
+        // Publish new CBA Scheme
+        els.uploadSchemeForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+
+          const grade = els.schemeGrade.value.trim();
+          const term = els.schemeTerm.value.trim();
+          const subject = els.schemeSubject.value.trim();
+          const title = els.schemeTitle.value.trim();
+          const accessBadge = els.schemeAccessBadge.value.trim() || "Free Client Download";
+          const notes = els.schemeNotes.value.trim();
+
+          if (!ALL_GRADES.includes(grade)) {
+            showStatus("Please select a valid CBA Grade from Grade 1 to Grade 9.", "error");
+            return;
+          }
+          if (!title || !subject || !term) {
+            showStatus("Please complete all required fields.", "error");
+            return;
+          }
+
+          const slugBase = `${grade}_${subject}_${term}_Dan_The_System`.replace(/[^a-zA-Z0-9]+/g, "_");
+          const generatedText =
+            `DAN THE SYSTEM — CBA SCHEME OF WORK\n` +
+            `====================================\n` +
+            `Grade: ${grade}\n` +
+            `Term: ${term}\n` +
+            `Learning Area: ${subject}\n` +
+            `Title: ${title}\n` +
+            `Access: ${accessBadge}\n` +
+            `Notes & Strands:\n${notes || "Aligned to CBA curriculum strands and learning outcomes."}\n`;
+
+          const newScheme = {
+            id: `cba-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+            grade,
+            term,
+            subject,
+            title,
+            accessBadge,
+            notes,
+            fileName: state.attachedFileData ? state.attachedFileData.name : `${slugBase}.txt`,
+            fileType: state.attachedFileData ? state.attachedFileData.type : "text/plain",
+            fileSizeLabel: state.attachedFileData
+              ? state.attachedFileData.sizeLabel
+              : formatFileSize(new Blob([generatedText]).size),
+            dataUrl: state.attachedFileData ? state.attachedFileData.dataUrl : null,
+            generatedContent: generatedText,
+            downloads: 0,
+            createdAt: new Date().toISOString()
+          };
+
+          state.schemes.unshift(newScheme);
+          saveSchemes();
+          updateStats();
+          populateFilterSubjectOptions();
+          renderClientSchemes();
+          renderOwnerInventory();
+          resetUploadForm();
+
+          showStatus(`Published "${title}" for ${grade} (${term}).`, "success");
+        });
+
+        // Client search & dropdown filters
+        els.searchInput.addEventListener("input", () => {
+          state.searchQuery = els.searchInput.value;
+          renderClientSchemes();
+        });
+
+        els.filterTermSelect.addEventListener("change", () => {
+          state.selectedTerm = els.filterTermSelect.value;
+          renderClientSchemes();
+        });
+
+        els.filterSubjectSelect.addEventListener("change", () => {
+          state.selectedSubject = els.filterSubjectSelect.value;
+          renderClientSchemes();
+        });
+
+        const clearAllFilters = () => {
+          state.selectedGrade = "ALL";
+          state.selectedTerm = "ALL";
+          state.selectedSubject = "ALL";
+          state.searchQuery = "";
+          els.searchInput.value = "";
+          els.filterTermSelect.value = "ALL";
+          els.filterSubjectSelect.value = "ALL";
+          renderGradePills();
+          renderClientSchemes();
+          showStatus("Filters reset to show all CBA Grades 1–9.", "info");
+        };
+
+        els.resetFiltersBtn.addEventListener("click", clearAllFilters);
+        els.emptyResetBtn.addEventListener("click", clearAllFilters);
+      }
+
+      /**
+       * Initialize application on DOM load.
+       */
+      function init() {
+        loadSchemes();
+        populateUploadSubjectOptions("");
+        populateFilterSubjectOptions();
+        renderGradePills();
+        updateStats();
+        renderClientSchemes();
+        bindEvents();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
